@@ -1,0 +1,57 @@
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Feedback</title>
+        <link rel="stylesheet" href="feedback.css">
+    </head>
+    <body>
+        <form id="feedbackform" class="feedbackform" method="post" action="">
+            {%csrf_token%}
+            <h2>FEEDBACK</h2>
+            <div class="section">
+                <label for="name">Name:</label><br>
+                {{feedBackForm.name}}
+                <input type="text" id="name" placeholder="Your Name"><br>
+            </div>
+
+            <div class="section">
+                <label for="email">Email address(optional):</label><br>
+                {{feedBackForm.email}}
+                <input type="email" id="email" placeholder="abcd@techub.com"><br>
+            </div>
+            
+            <div class="section">
+                <label for="comment">What features can we add to improve(optional):</label><br>
+                {{feedBackForm.comments}}
+                <textarea class="textfield" id="comment" placeholder="We'd love to hear your suggestions"></textarea>
+                <p class="warning" id="commentp"></p>
+            </div>
+            
+            <div class="section" id="rating-scale">
+
+                <p>Give us a rating about our site</p>
+                {{feedBackForm.rating}}
+                <button type="button" class="ratingbtn" value="o">0</button>
+                <button type="button" class="ratingbtn" value="1">1</button>
+                <button type="button" class="ratingbtn" value="2">2</button>
+                <button type="button" class="ratingbtn" value="3">3</button>
+                <button type="button" class="ratingbtn" value="4">4</button>
+                <button type="button" class="ratingbtn" value="5">5</button>
+                <button type="button" class="ratingbtn" value="6">6</button>
+                <button type="button" class="ratingbtn" value="7">7</button>
+                <button type="button" class="ratingbtn" value="8">8</button>
+                <button type="button" class="ratingbtn" value="9">9</button>
+                <button type="button" class="ratingbtn" value="10">10</button>
+                <p>0 - Extremely Bad | 10 - Extremely Good</p>
+                <p class="warning" id="ratingp"></p>
+            </div>
+            
+            <div class="section" id="submition">
+                <button class="feedbackbtn" type="submit" id="done">Done</button>
+                <button class="feedbackbtn" type="reset" id="clear">Clear</button>
+            </div>
+        </form>
+        <script src="feedback.js"></script>
+    </body>
+</html>
